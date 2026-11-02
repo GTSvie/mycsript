@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S HUB | Dark Gaming Collection</title>
+    <title>Kho Script Của Kai</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Rajdhani:wght@600;700&display=swap');
 
@@ -15,7 +15,7 @@
         }
 
         body {
-            background-color: #0b0b0e;
+            background-color: #08080a;
             color: #ffffff;
             display: flex;
             flex-direction: column;
@@ -26,17 +26,33 @@
             position: relative;
         }
 
-        /* Hiệu ứng nền vòng tròn pentagram mờ ảo phía sau */
+        /* Chèn hình đầu cừu quỷ trực tiếp làm hình nền mờ phía sau */
         body::before {
             content: "";
-            position: absolute;
+            position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(220, 20, 60, 0.08) 0%, rgba(11, 11, 14, 0) 70%);
+            width: 500px;
+            height: 500px;
+            background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop'); /* Hình ảnh tượng trưng phong cách dark/skull */
+            background: url('https://i.imgur.com/6X7Z33v.png') no-repeat center center; /* Hoặc dùng ảnh gốc của bạn */
+            background-size: contain;
+            opacity: 0.12; /* Độ mờ vừa phải để không rối mắt chữ */
             z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Lớp nền đỏ quỷ mờ ảo lan tỏa */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.15) 0%, rgba(8, 8, 10, 0) 70%);
+            z-index: -2;
             pointer-events: none;
         }
 
@@ -47,17 +63,17 @@
 
         h1 {
             font-family: 'Cinzel', serif;
-            font-size: 32px;
+            font-size: 30px;
             color: #ff1e38;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 0 0 15px rgba(255, 30, 56, 0.6), 0 0 30px rgba(255, 30, 56, 0.3);
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 30, 56, 0.7), 0 0 30px rgba(255, 30, 56, 0.4);
         }
 
         .subtitle {
             color: #8c8c9b;
-            font-size: 15px;
+            font-size: 14px;
             letter-spacing: 1px;
         }
 
@@ -91,29 +107,28 @@
         }
 
         .card {
-            background: #141419;
+            background: rgba(20, 20, 25, 0.9);
             border: 2px solid #221215;
             border-radius: 10px;
             padding: 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
             transition: all 0.3s ease;
             position: relative;
-            overflow: hidden;
+            backdrop-filter: blur(5px);
         }
 
-        /* Viền sáng nhẹ góc thẻ khi hover */
         .card:hover {
             transform: translateY(-5px);
             border-color: #ff1e38;
-            box-shadow: 0 10px 30px rgba(255, 30, 56, 0.25), 0 0 15px rgba(255, 30, 56, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 30, 56, 0.3), 0 0 15px rgba(255, 30, 56, 0.2);
         }
 
         .card h2 {
             font-family: 'Cinzel', serif;
-            font-size: 19px;
+            font-size: 18px;
             color: #ff334b;
             margin-bottom: 10px;
             text-shadow: 0 0 8px rgba(255, 51, 75, 0.4);
@@ -168,8 +183,10 @@
 </head>
 <body>
 
+    <div class="bg-glow"></div>
+
     <div class="header-container">
-        <h1>⚡ KAI'S DARK GAMING HUB ⚡</h1>
+        <h1>KHO SCRIPT CỦA KAI</h1>
         <p class="subtitle">Hệ thống tối ưu hóa & Công cụ Roblox độc quyền</p>
     </div>
 
@@ -181,28 +198,28 @@
         <!-- S HUB CARD -->
         <div class="card" data-name="s hub server hop pro">
             <div>
-                <h2>⚡ S Hub | Server Hop Pro</h2>
+                <h2>⚡ S HUB | SERVER HOP PRO</h2>
                 <p>Hỗ trợ Server Hop thường, Server Hop vắng nhất (tránh lỗi 771 & 772) và tìm kiếm server theo tên người chơi cực mượt.</p>
             </div>
-            <button class="copy-btn" onclick="copyScript('sHubContent', this)">📋 Sao Chép S Hub</button>
+            <button class="copy-btn" onclick="copyScript('sHubContent', this)">📋 SAO CHÉP S HUB</button>
         </div>
 
         <!-- M HUB CARD -->
         <div class="card" data-name="m hub music hub">
             <div>
-                <h2>🎵 M Hub | Music Hub</h2>
+                <h2>🎵 M HUB | MUSIC HUB</h2>
                 <p>Phát nhạc Roblox tùy chỉnh bằng ID, có danh sách random nhạc hot trend (Funk, Phonk, Lofi) cực chill.</p>
             </div>
-            <button class="copy-btn" onclick="copyScript('mHubContent', this)">📋 Sao Chép M Hub</button>
+            <button class="copy-btn" onclick="copyScript('mHubContent', this)">📋 SAO CHÉP M HUB</button>
         </div>
 
         <!-- LOW ENERGY HUB CARD -->
         <div class="card" data-name="low energy hub tiet kiem pin">
             <div>
-                <h2>🔋 Low Energy Hub</h2>
+                <h2>🔋 LOW ENERGY HUB</h2>
                 <p>Script tiết kiệm pin cho Roblox Mobile. Tích hợp màn hình đen tuyệt đối, thanh trượt chỉnh độ mờ và bong bóng kéo thả.</p>
             </div>
-            <button class="copy-btn" onclick="copyScript('lowEnergyContent', this)">📋 Sao Chép Low Energy</button>
+            <button class="copy-btn" onclick="copyScript('lowEnergyContent', this)">📋 SAO CHÉP LOW ENERGY</button>
         </div>
 
     </div>
