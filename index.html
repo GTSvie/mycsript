@@ -1,219 +1,185 @@
-```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hub Script Collection - S Hub & M Hub</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cyber: {
-                            bg: '#0a0b10',
-                            card: '#121420',
-                            border: '#1f2438',
-                            cyan: '#00f0ff',
-                            purple: '#a855f7',
-                            emerald: '#10b981',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Kai's Hub Collection - Roblox Scripts</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0a0b10;
-            background-image: 
-                radial-gradient(at 10% 10%, rgba(0, 240, 255, 0.08) 0px, transparent 50%),
-                radial-gradient(at 90% 90%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
-            background-attachment: fixed;
+            background-color: #0f111a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
         }
-        .glow-cyan {
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 30px;
         }
-        .glow-purple {
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+
+        h1 {
+            font-size: 26px;
+            color: #00aaff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        .subtitle {
+            color: #a0a5b8;
+            font-size: 14px;
         }
-        .card-hover:hover {
+
+        /* Thanh tìm kiếm */
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            padding: 12px 20px;
+            background: #161824;
+            border: 1px solid #2a2f45;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            margin-bottom: 30px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #00aaff;
+            box-shadow: 0 0 10px rgba(0, 170, 255, 0.2);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .card {
+            background: #1a1c29;
+            border: 1px solid #2a2f45;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
             transform: translateY(-4px);
+            border-color: #00aaff;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #a0a5b8;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #009688, #00796b);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0, 150, 136, 0.3);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 150, 136, 0.5);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.success {
+            background: linear-gradient(135deg, #4CAF50, #388E3C);
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #6c7293;
+            text-align: center;
         }
     </style>
 </head>
-<body class="text-slate-200 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+<body>
 
-    <!-- Header / Navigation -->
-    <header class="border-b border-cyber-border bg-cyber-bg/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center font-black text-xl text-black shadow-lg shadow-cyan-500/20">
-                    S
-                </div>
-                <div>
-                    <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                        ROBLOX HUB COLLECTION
-                    </h1>
-                    <p class="text-xs text-slate-400">Trang tổng hợp Script Roblox chính thức</p>
-                </div>
-            </div>
+    <div class="header-container">
+        <h1>⚡ KAI'S SCRIPT COLLECTION</h1>
+        <p class="subtitle">Kho tổng hợp các Hub Roblox đỉnh cao, tối ưu cho Mobile</p>
+    </div>
 
-            <!-- Thanh Tìm Kiếm & Lọc -->
-            <div class="w-full md:w-auto flex items-center space-x-2">
-                <div class="relative w-full md:w-64">
-                    <i class="fa-solid font-black fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                    <input type="text" id="searchInput" oninput="filterHubs()" placeholder="Tìm kiếm script..." 
-                        class="w-full bg-cyber-card border border-cyber-border rounded-lg pl-9 pr-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition-colors">
-                </div>
-            </div>
-        </div>
-    </header>
+    <!-- Thanh tìm kiếm Hub -->
+    <input type="text" id="searchBox" class="search-box" placeholder="🔍 Tìm kiếm Hub (Ví dụ: S Hub, Music, Low Energy)..." onkeyup="filterHubs()">
 
-    <!-- Content Main -->
-    <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
-        <!-- Banner thông báo -->
-        <div class="mb-8 p-4 rounded-xl bg-gradient-to-r from-cyan-950/40 via-purple-950/20 to-slate-900 border border-cyan-500/30 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <span class="flex h-3 w-3 relative">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
-                </span>
-                <p class="text-sm text-slate-300">
-                    <strong class="text-cyan-400">Trạng thái:</strong> Tất cả Script đã được cập nhật phiên bản mới nhất và hoạt động tốt!
-                </p>
+    <div class="grid-container" id="hubGrid">
+        
+        <!-- S HUB CARD -->
+        <div class="card" data-name="s hub server hop pro">
+            <div>
+                <h2>⚡ S Hub | Server Hop Pro</h2>
+                <p>Hỗ trợ Server Hop thường, Server Hop vắng nhất (tránh lỗi 771 & 772) và tìm kiếm server theo tên người chơi cực mượt.</p>
             </div>
-            <span class="hidden sm:inline-block text-xs bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full border border-cyan-500/20 font-semibold">
-                v2.0 Updated
-            </span>
+            <button class="copy-btn" onclick="copyScript('sHubContent', this)">📋 Sao Chép S Hub</button>
         </div>
 
-        <!-- Grid Danh Sách Hub -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="hubGrid">
-
-            <!-- CARD 1: S HUB -->
-            <div class="hub-card card-hover bg-cyber-card border border-cyber-border hover:border-cyan-500/50 rounded-2xl p-6 flex flex-col justify-between glow-cyan relative overflow-hidden" data-name="s hub server hop pro">
-                <div class="absolute -right-8 -top-8 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl"></div>
-                <div>
-                    <!-- Header Card -->
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl font-bold">
-                                ⚡
-                            </div>
-                            <div>
-                                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                                    S Hub <span class="text-xs font-normal px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Server Hop</span>
-                                </h2>
-                                <p class="text-xs text-slate-400">Tối ưu chuyển Server Roblox chuyên sâu</p>
-                            </div>
-                        </div>
-                        <span class="text-xs text-slate-500 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700">Lua</span>
-                    </div>
-
-                    <!-- Tính năng nổi bật -->
-                    <div class="space-y-2 mb-6 text-xs text-slate-300">
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-cyan-400"></i>
-                            <span>Server Hop Thường (Chuyển phòng nhanh)</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-cyan-400"></i>
-                            <span>Server Hop Siêu Vắng (1-3 người, tránh lỗi 771/772)</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-cyan-400"></i>
-                            <span>Server Hop theo Tên Người Chơi</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-cyan-400"></i>
-                            <span>Giao diện Bong Bóng thu nhỏ tiện lợi</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Footer Card & Button -->
-                <div class="pt-4 border-t border-cyber-border/60">
-                    <button onclick="copyScript('sHubScript', this)" 
-                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-600/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center space-x-2 group">
-                        <i class="fa-regular fa-copy group-hover:scale-110 transition-transform"></i>
-                        <span>Sao Chép Script S Hub</span>
-                    </button>
-                </div>
+        <!-- M HUB CARD -->
+        <div class="card" data-name="m hub music hub">
+            <div>
+                <h2>🎵 M Hub | Music Hub</h2>
+                <p>Phát nhạc Roblox tùy chỉnh bằng ID, có danh sách random nhạc hot trend (Funk, Phonk, Lofi) cực chill.</p>
             </div>
-
-            <!-- CARD 2: M HUB -->
-            <div class="hub-card card-hover bg-cyber-card border border-cyber-border hover:border-purple-500/50 rounded-2xl p-6 flex flex-col justify-between glow-purple relative overflow-hidden" data-name="m hub music hub nhac roblox">
-                <div class="absolute -right-8 -top-8 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
-                <div>
-                    <!-- Header Card -->
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl font-bold">
-                                🎵
-                            </div>
-                            <div>
-                                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                                    M Hub <span class="text-xs font-normal px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Music Player</span>
-                                </h2>
-                                <p class="text-xs text-slate-400">Trình phát nhạc Roblox ID & Random Hot</p>
-                            </div>
-                        </div>
-                        <span class="text-xs text-slate-500 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700">Lua</span>
-                    </div>
-
-                    <!-- Tính năng nổi bật -->
-                    <div class="space-y-2 mb-6 text-xs text-slate-300">
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-purple-400"></i>
-                            <span>Phát nhạc theo Roblox Sound ID tùy chọn</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-purple-400"></i>
-                            <span>Nút Random danh sách ID nhạc Hot (Phonk, Lofi...)</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-purple-400"></i>
-                            <span>Tự động lặp lại (Loop) & Dừng nhạc 1 chạm</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-check text-purple-400"></i>
-                            <span>Nút bong bóng Nốt Nhạc di chuyển linh hoạt</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Footer Card & Button -->
-                <div class="pt-4 border-t border-cyber-border/60">
-                    <button onclick="copyScript('mHubScript', this)" 
-                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center space-x-2 group">
-                        <i class="fa-regular fa-copy group-hover:scale-110 transition-transform"></i>
-                        <span>Sao Chép Script M Hub</span>
-                    </button>
-                </div>
-            </div>
-
+            <button class="copy-btn" onclick="copyScript('mHubContent', this)">📋 Sao Chép M Hub</button>
         </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-cyber-border bg-cyber-bg/90 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 S Hub & M Hub Collection. All rights reserved.</p>
-    </footer>
+        <!-- LOW ENERGY HUB CARD -->
+        <div class="card" data-name="low energy hub tiet kiem pin">
+            <div>
+                <h2>🔋 Low Energy Hub</h2>
+                <p>Script tiết kiệm pin cho Roblox Mobile. Tích hợp màn hình đen tuyệt đối, thanh trượt chỉnh độ mờ và bong bóng kéo thả.</p>
+            </div>
+            <button class="copy-btn" onclick="copyScript('lowEnergyContent', this)">📋 Sao Chép Low Energy</button>
+        </div>
 
-    <!-- SCRIPT CONTENT HIDDEN STORAGE -->
+    </div>
 
-    <!-- S HUB SCRIPT -->
-    <textarea id="sHubScript" class="hidden">-- =============================================================================
+    <div class="footer">Powered by redKAI • TSOGteam</div>
+
+    <!-- ==================== KHU VỰC CHỨA NỘI DUNG SCRIPT (ẨN) ==================== -->
+    
+    <!-- S Hub Script -->
+    <textarea id="sHubContent" style="display: none;">-- =============================================================================
 --                                  S HUB
 -- =============================================================================
 
@@ -609,8 +575,8 @@ YesBtn.MouseButton1Click:Connect(function()
     ScreenGui:Destroy()
 end)</textarea>
 
-    <!-- M HUB SCRIPT -->
-    <textarea id="mHubScript" class="hidden">-- =============================================================================
+    <!-- M Hub Script -->
+    <textarea id="mHubContent" style="display: none;">-- =============================================================================
 --                        MUSIC HUB (FIX LỖI XỊN 100%)
 -- =============================================================================
 
@@ -853,17 +819,14 @@ end)
 -- LOGIC ĐÓNG / MỞ / THU NHỎ MENU
 --------------------------------------------------------------------------------
 
--- Bấm nút nốt nhạc 🎵 ngoài màn hình để Bật / Tắt Menu
 ToggleButton.MouseButton1Click:Connect(function()
     MainFrame.Visible = not MainFrame.Visible
 end)
 
--- Bấm nút (-) để ẩn Menu
 MinBtn.MouseButton1Click:Connect(function()
     MainFrame.Visible = false
 end)
 
--- Bảng xác nhận "Bạn chắc chứ?" khi bấm X
 local ConfirmFrame = Instance.new("Frame")
 ConfirmFrame.Size = UDim2.new(1, 0, 1, 0)
 ConfirmFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
@@ -908,56 +871,374 @@ YesBtn.MouseButton1Click:Connect(function()
     ScreenGui:Destroy()
 end)</textarea>
 
-    <!-- JavaScript Handler -->
+    <!-- Low Energy Hub Script -->
+    <textarea id="lowEnergyContent" style="display: none;">-- Low Energy Hub - Script Tiết Kiệm Pin Cho Roblox Mobile (EXCT)
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+
+-- Xóa UI cũ nếu đã từng chạy
+if CoreGui:FindFirstChild("LowEnergyHubUI") then
+    CoreGui.LowEnergyHubUI:Destroy()
+end
+
+-- ScreenGui Chính
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "LowEnergyHubUI"
+ScreenGui.Parent = CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.IgnoreGuiInset = true 
+
+-- ==================== 1. BLACK SCREEN ====================
+local BlackScreen = Instance.new("Frame")
+BlackScreen.Name = "BlackScreen"
+BlackScreen.Parent = ScreenGui
+BlackScreen.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+BlackScreen.BackgroundTransparency = 0 
+BlackScreen.Size = UDim2.new(1, 0, 1, 0)
+BlackScreen.Position = UDim2.new(0, 0, 0, 0)
+BlackScreen.Visible = false
+BlackScreen.ZIndex = 9999
+
+local CloseBlackXBtn = Instance.new("TextButton")
+CloseBlackXBtn.Name = "CloseBlackXBtn"
+CloseBlackXBtn.Parent = BlackScreen
+CloseBlackXBtn.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+CloseBlackXBtn.Position = UDim2.new(0.5, -10, 0.5, -10)
+CloseBlackXBtn.Size = UDim2.new(0, 20, 0, 20)
+CloseBlackXBtn.Font = Enum.Font.SourceSansBold
+CloseBlackXBtn.Text = "x"
+CloseBlackXBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBlackXBtn.TextSize = 12
+CloseBlackXBtn.ZIndex = 10000
+
+local XBtnCorner = Instance.new("UICorner")
+XBtnCorner.CornerRadius = UDim.new(1, 0)
+XBtnCorner.Parent = CloseBlackXBtn
+
+-- ==================== 2. MAIN MENU ====================
+local MainMenu = Instance.new("Frame")
+MainMenu.Name = "MainMenu"
+MainMenu.Parent = ScreenGui
+MainMenu.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+MainMenu.BorderSizePixel = 0
+MainMenu.Position = UDim2.new(0.5, -160, 0.5, -110)
+MainMenu.Size = UDim2.new(0, 320, 0, 220)
+MainMenu.ZIndex = 10
+MainMenu.Active = true
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = MainMenu
+
+local Title = Instance.new("TextLabel")
+Title.Parent = MainMenu
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 15, 0, 10)
+Title.Size = UDim2.new(0, 180, 0, 25)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "Low Energy Hub"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 17
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local MinimizeBtn = Instance.new("TextButton")
+MinimizeBtn.Parent = MainMenu
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+MinimizeBtn.Position = UDim2.new(1, -65, 0, 10)
+MinimizeBtn.Size = UDim2.new(0, 25, 0, 25)
+MinimizeBtn.Font = Enum.Font.SourceSansBold
+MinimizeBtn.Text = "-"
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.TextSize = 18
+MinimizeBtn.ZIndex = 11
+
+local MinCorner = Instance.new("UICorner")
+MinCorner.CornerRadius = UDim.new(0, 6)
+MinCorner.Parent = MinimizeBtn
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Parent = MainMenu
+CloseBtn.BackgroundColor3 = Color3.fromRGB(220, 60, 60)
+CloseBtn.Position = UDim2.new(1, -35, 0, 10)
+CloseBtn.Size = UDim2.new(0, 25, 0, 25)
+CloseBtn.Font = Enum.Font.SourceSansBold
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextSize = 14
+CloseBtn.ZIndex = 11
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseBtn
+
+-- ==================== 3. NỘI DUNG MENU ====================
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Parent = MainMenu
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+ToggleBtn.Position = UDim2.new(0, 15, 0, 50)
+ToggleBtn.Size = UDim2.new(0, 290, 0, 42)
+ToggleBtn.Font = Enum.Font.SourceSansBold
+ToggleBtn.Text = "Màn Hình Đen: TẮT"
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 80, 80)
+ToggleBtn.TextSize = 15
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(0, 8)
+ToggleCorner.Parent = ToggleBtn
+
+local SliderLabel = Instance.new("TextLabel")
+SliderLabel.Parent = MainMenu
+SliderLabel.BackgroundTransparency = 1
+SliderLabel.Position = UDim2.new(0, 15, 0, 105)
+SliderLabel.Size = UDim2.new(0, 290, 0, 20)
+SliderLabel.Font = Enum.Font.SourceSans
+SliderLabel.Text = "Độ mờ màn hình: 100%"
+SliderLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+SliderLabel.TextSize = 14
+SliderLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local SliderBg = Instance.new("Frame")
+SliderBg.Parent = MainMenu
+SliderBg.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+SliderBg.Position = UDim2.new(0, 15, 0, 135)
+SliderBg.Size = UDim2.new(0, 290, 0, 10)
+
+local SliderBgCorner = Instance.new("UICorner")
+SliderBgCorner.CornerRadius = UDim.new(1, 0)
+SliderBgCorner.Parent = SliderBg
+
+local SliderFill = Instance.new("Frame")
+SliderFill.Parent = SliderBg
+SliderFill.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+SliderFill.Size = UDim2.new(1, 0, 1, 0)
+
+local SliderFillCorner = Instance.new("UICorner")
+SliderFillCorner.CornerRadius = UDim.new(1, 0)
+SliderFillCorner.Parent = SliderFill
+
+local SliderBtn = Instance.new("TextButton")
+SliderBtn.Parent = SliderBg
+SliderBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+SliderBtn.Position = UDim2.new(1, -10, 0.5, -10)
+SliderBtn.Size = UDim2.new(0, 20, 0, 20)
+SliderBtn.Text = ""
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(1, 0)
+BtnCorner.Parent = SliderBtn
+
+local function SetBlackScreenState(enabled)
+    BlackScreen.Visible = enabled
+    if enabled then
+        ToggleBtn.Text = "Màn Hình Đen: BẬT"
+        ToggleBtn.TextColor3 = Color3.fromRGB(80, 255, 120)
+    else
+        ToggleBtn.Text = "Màn Hình Đen: TẮT"
+        ToggleBtn.TextColor3 = Color3.fromRGB(255, 80, 80)
+    end
+end
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    SetBlackScreenState(not BlackScreen.Visible)
+end)
+
+CloseBlackXBtn.MouseButton1Click:Connect(function()
+    SetBlackScreenState(false)
+end)
+
+local isDraggingSlider = false
+local function UpdateSlider(input)
+    local relX = math.clamp(input.Position.X - SliderBg.AbsolutePosition.X, 0, SliderBg.AbsoluteSize.X)
+    local percentage = relX / SliderBg.AbsoluteSize.X
+    percentage = math.clamp(percentage, 0.01, 1)
+    
+    SliderBtn.Position = UDim2.new(percentage, -10, 0.5, -10)
+    SliderFill.Size = UDim2.new(percentage, 0, 1, 0)
+    
+    BlackScreen.BackgroundTransparency = 1 - percentage
+    SliderLabel.Text = "Độ mờ màn hình: " .. math.floor(percentage * 100) .. "%"
+end
+
+SliderBtn.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        isDraggingSlider = true
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        isDraggingSlider = false
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if isDraggingSlider and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        UpdateSlider(input)
+    end
+end)
+
+-- ==================== 4. BONG BÓNG KÉO THẢ ====================
+local FloatingBubble = Instance.new("TextButton")
+FloatingBubble.Name = "FloatingBubble"
+FloatingBubble.Parent = ScreenGui
+FloatingBubble.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+FloatingBubble.Position = UDim2.new(0, 20, 0, 200)
+FloatingBubble.Size = UDim2.new(0, 45, 0, 45)
+FloatingBubble.Font = Enum.Font.SourceSansBold
+FloatingBubble.Text = "KAI"
+FloatingBubble.TextColor3 = Color3.fromRGB(255, 255, 255)
+FloatingBubble.TextSize = 13
+FloatingBubble.Visible = false
+FloatingBubble.ZIndex = 50
+
+local BubbleCorner = Instance.new("UICorner")
+BubbleCorner.CornerRadius = UDim.new(1, 0)
+BubbleCorner.Parent = FloatingBubble
+
+MinimizeBtn.MouseButton1Click:Connect(function()
+    MainMenu.Visible = false
+    FloatingBubble.Visible = true
+end)
+
+FloatingBubble.MouseButton1Click:Connect(function()
+    MainMenu.Visible = true
+    FloatingBubble.Visible = false
+end)
+
+local isDraggingBubble, bubbleDragStart, bubbleStartPos
+FloatingBubble.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        isDraggingBubble = true
+        bubbleDragStart = input.Position
+        bubbleStartPos = FloatingBubble.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                isDraggingBubble = false
+            end
+        end)
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if isDraggingBubble and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - bubbleDragStart
+        FloatingBubble.Position = UDim2.new(bubbleStartPos.X.Scale, bubbleStartPos.X.Offset + delta.X, bubbleStartPos.Y.Scale, bubbleStartPos.Y.Offset + delta.Y)
+    end
+end)
+
+local isDraggingMenu, menuDragStart, menuStartPos
+MainMenu.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        isDraggingMenu = true
+        menuDragStart = input.Position
+        menuStartPos = MainMenu.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                isDraggingMenu = false
+            end
+        end)
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if isDraggingMenu and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - menuDragStart
+        MainMenu.Position = UDim2.new(menuStartPos.X.Scale, menuStartPos.X.Offset + delta.X, menuStartPos.Y.Scale, menuStartPos.Y.Offset + delta.Y)
+    end
+end)
+
+-- ==================== 5. BẢNG XÁC NHẬN TẮT ====================
+local ConfirmFrame = Instance.new("Frame")
+ConfirmFrame.Parent = ScreenGui
+ConfirmFrame.BackgroundColor3 = Color3.fromRGB(28, 28, 35)
+ConfirmFrame.Position = UDim2.new(0.5, -110, 0.5, -55)
+ConfirmFrame.Size = UDim2.new(0, 220, 0, 110)
+ConfirmFrame.Visible = false
+ConfirmFrame.ZIndex = 200
+
+local ConfirmCorner = Instance.new("UICorner")
+ConfirmCorner.CornerRadius = UDim.new(0, 10)
+ConfirmCorner.Parent = ConfirmFrame
+
+local ConfirmLabel = Instance.new("TextLabel")
+ConfirmLabel.Parent = ConfirmFrame
+ConfirmLabel.BackgroundTransparency = 1
+ConfirmLabel.Position = UDim2.new(0, 0, 0, 15)
+ConfirmLabel.Size = UDim2.new(1, 0, 0, 25)
+ConfirmLabel.Font = Enum.Font.SourceSansBold
+ConfirmLabel.Text = "Bạn chắc chứ?"
+ConfirmLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmLabel.TextSize = 16
+
+local YesBtn = Instance.new("TextButton")
+YesBtn.Parent = ConfirmFrame
+YesBtn.BackgroundColor3 = Color3.fromRGB(220, 60, 60)
+YesBtn.Position = UDim2.new(0, 15, 0, 55)
+YesBtn.Size = UDim2.new(0, 85, 0, 35)
+YesBtn.Font = Enum.Font.SourceSansBold
+YesBtn.Text = "Có"
+YesBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+YesBtn.TextSize = 14
+YesBtn.ZIndex = 201
+
+local YesCorner = Instance.new("UICorner")
+YesCorner.CornerRadius = UDim.new(0, 6)
+YesCorner.Parent = YesBtn
+
+local NoBtn = Instance.new("TextButton")
+NoBtn.Parent = ConfirmFrame
+NoBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+NoBtn.Position = UDim2.new(1, -100, 0, 55)
+NoBtn.Size = UDim2.new(0, 85, 0, 35)
+NoBtn.Font = Enum.Font.SourceSansBold
+NoBtn.Text = "Không"
+NoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+NoBtn.TextSize = 14
+NoBtn.ZIndex = 201
+
+local NoCorner = Instance.new("UICorner")
+NoCorner.CornerRadius = UDim.new(0, 6)
+NoCorner.Parent = NoBtn
+
+CloseBtn.MouseButton1Click:Connect(function()
+    ConfirmFrame.Visible = true
+end)
+
+NoBtn.MouseButton1Click:Connect(function()
+    ConfirmFrame.Visible = false
+end)
+
+YesBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)</textarea>
+
+    <!-- JavaScript xử lý chung cho Web -->
     <script>
-        function copyScript(textareaId, button) {
-            const scriptText = document.getElementById(textareaId).value;
-            const originalHTML = button.innerHTML;
+        function copyScript(elementId, btn) {
+            const scriptText = document.getElementById(elementId).value;
 
-            // Sử dụng execCommand làm fallback nếu Clipboard API bị chặn trong iframe
-            let copied = false;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(scriptText).then(() => {
-                    showSuccessState(button, originalHTML);
-                }).catch(() => {
-                    fallbackCopy(scriptText, button, originalHTML);
-                });
-            } else {
-                fallbackCopy(scriptText, button, originalHTML);
-            }
-        }
+            navigator.clipboard.writeText(scriptText).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "✅ Đã sao chép thành công!";
+                btn.classList.add("success");
 
-        function fallbackCopy(text, button, originalHTML) {
-            const textarea = document.createElement("textarea");
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand("copy");
-                showSuccessState(button, originalHTML);
-            } catch (err) {
-                alert("Sao chép thất bại, hãy thử lại!");
-            }
-            document.body.removeChild(textarea);
-        }
-
-        function showSuccessState(button, originalHTML) {
-            button.innerHTML = `<i class="fa-solid fa-check"></i> <span>✅ Đã sao chép!</span>`;
-            button.classList.add("bg-emerald-600", "from-emerald-600", "to-teal-600");
-
-            setTimeout(() => {
-                button.innerHTML = originalHTML;
-                button.classList.remove("bg-emerald-600", "from-emerald-600", "to-teal-600");
-            }, 2000);
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove("success");
+                }, 2000);
+            }).catch(err => {
+                alert("Không thể sao chép, vui lòng thử lại!");
+            });
         }
 
         function filterHubs() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.hub-card');
+            const query = document.getElementById("searchBox").value.toLowerCase();
+            const cards = document.querySelectorAll(".card");
 
             cards.forEach(card => {
-                const searchData = card.getAttribute('data-name');
-                if (searchData.includes(query)) {
+                const name = card.getAttribute("data-name");
+                if (name.includes(query)) {
                     card.style.display = "flex";
                 } else {
                     card.style.display = "none";
@@ -967,4 +1248,3 @@ end)</textarea>
     </script>
 </body>
 </html>
-```
