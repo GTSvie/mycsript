@@ -32,11 +32,11 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 500px;
-            height: 500px;
-            background: url('https://i.imgur.com/6X7Z33v.png') no-repeat center center;
+            width: 520px;
+            height: 520px;
+            background: url('bg.jpg') no-repeat center center;
             background-size: contain;
-            opacity: 0.12;
+            opacity: 0.16;
             z-index: -1;
             pointer-events: none;
         }
@@ -46,16 +46,16 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(220, 20, 60, 0.15) 0%, rgba(8, 8, 10, 0) 70%);
+            width: 720px;
+            height: 720px;
+            background: radial-gradient(circle, rgba(255, 30, 56, 0.16) 0%, rgba(8, 8, 10, 0) 70%);
             z-index: -2;
             pointer-events: none;
         }
 
         .header-container {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 32px;
         }
 
         h1 {
@@ -69,21 +69,21 @@
         }
 
         .subtitle {
-            color: #8c8c9b;
+            color: #9a9aa8;
             font-size: 14px;
             letter-spacing: 1px;
         }
 
         .search-box {
             width: 100%;
-            max-width: 650px;
+            max-width: 680px;
             padding: 14px 22px;
             background: #121217;
             border: 2px solid #2a1518;
             border-radius: 8px;
             color: #fff;
             font-size: 16px;
-            margin-bottom: 35px;
+            margin-bottom: 32px;
             outline: none;
             transition: all 0.3s ease;
             box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
@@ -96,23 +96,22 @@
 
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
             width: 100%;
-            max-width: 950px;
+            max-width: 980px;
         }
 
         .card {
-            background: rgba(20, 20, 25, 0.9);
+            background: rgba(20, 20, 25, 0.92);
             border: 2px solid #221215;
             border-radius: 10px;
-            padding: 26px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
             transition: all 0.3s ease;
-            position: relative;
             backdrop-filter: blur(5px);
         }
 
@@ -131,9 +130,9 @@
         }
 
         .card p {
-            color: #9a9aa8;
+            color: #a3a3b2;
             font-size: 14px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             line-height: 1.5;
         }
 
@@ -159,19 +158,15 @@
             box-shadow: 0 6px 20px rgba(255, 30, 56, 0.7);
         }
 
-        .copy-btn:active {
-            transform: translateY(0);
-        }
-
         .copy-btn.success {
             background: linear-gradient(135deg, #1b8a36, #2ecc71);
             box-shadow: 0 4px 15px rgba(46, 204, 113, 0.5);
         }
 
         .footer {
-            margin-top: 50px;
+            margin-top: 48px;
             font-size: 13px;
-            color: #555566;
+            color: #656578;
             text-align: center;
             letter-spacing: 1px;
         }
@@ -183,52 +178,51 @@
 
     <div class="header-container">
         <h1>KHO SCRIPT CỦA KAI</h1>
-        <p class="subtitle">Hệ thống tối ưu hóa & Công cụ Roblox độc quyền</p>
+        <p class="subtitle">Hệ thống tối ưu hóa &amp; Công cụ Roblox độc quyền</p>
     </div>
 
     <input type="text" id="searchBox" class="search-box" placeholder="🔍 Tìm kiếm Hub..." onkeyup="filterHubs()">
 
     <div class="grid-container" id="hubGrid">
-        
-        <!-- S HUB CARD -->
         <div class="card" data-name="s hub server hop pro">
             <div>
                 <h2>⚡ S HUB | SERVER HOP PRO</h2>
-                <p>Hỗ trợ Server Hop thường, Server Hop vắng nhất (tránh lỗi 771 & 772) và tìm kiếm server theo tên người chơi cực mượt.</p>
+                <p>Server Hop thường, Server Hop vắng nhất (tránh 771 &amp; 772) và tìm server theo tên người chơi.</p>
             </div>
             <button class="copy-btn" onclick="copyScript('sHubContent', this)">📋 SAO CHÉP S HUB</button>
         </div>
 
-        <!-- M HUB CARD -->
-        <div class="card" data-name="m hub music hub">
-            <div>
-                <h2>🎵 M HUB | MUSIC HUB</h2>
-                <p>Phát nhạc Roblox tùy chỉnh bằng ID, có danh sách random nhạc hot trend (Funk, Phonk, Lofi) cực chill.</p>
-            </div>
-            <button class="copy-btn" onclick="copyScript('mHubContent', this)">📋 SAO CHÉP M HUB</button>
-        </div>
-
-        <!-- LOW ENERGY HUB CARD -->
         <div class="card" data-name="low energy hub tiet kiem pin">
             <div>
                 <h2>🔋 LOW ENERGY HUB</h2>
-                <p>Script tiết kiệm pin cho Roblox Mobile. Tích hợp màn hình đen tuyệt đối, thanh trượt chỉnh độ mờ và bong bóng kéo thả.</p>
+                <p>Loadstring tiết kiệm pin cho Roblox Mobile qua Pastefy.</p>
             </div>
-            <button class="copy-btn" onclick="copyScript('lowEnergyContent', this)">📋 SAO CHÉP LOW ENERGY</button>
+            <button class="copy-btn" onclick="copyScript('lowEnergyContent', this)">📋 SAO CHÉP LOW ENERGY HUB</button>
         </div>
 
+        <div class="card" data-name="m hub music hub">
+            <div>
+                <h2>🎵 MUSIC HUB</h2>
+                <p>Loadstring phát nhạc Roblox qua Pastefy.</p>
+            </div>
+            <button class="copy-btn" onclick="copyScript('musicHubContent', this)">📋 SAO CHÉP MUSIC HUB</button>
+        </div>
+
+        <div class="card" data-name="fake bloxfruit hub blox fruits">
+            <div>
+                <h2>🍎 FAKE BLOXFRUIT HUB</h2>
+                <p>Loadstring Fake BloxFruit Hub qua Pastefy.</p>
+            </div>
+            <button class="copy-btn" onclick="copyScript('fakeBloxFruitContent', this)">📋 SAO CHÉP FAKE BLOXFRUIT HUB</button>
+        </div>
     </div>
 
-    <div class="footer">DESIGNED FOR REDKAI • TSOGTEAM</div>
+    <div class="footer">redKAI Rshop • TSOG</div>
 
-    <!-- ==================== KHU VỰC CHỨA NỘI DUNG SCRIPT ĐẦY ĐỦ ==================== -->
-    
-    <!-- 1. S HUB (FULL CODE) -->
     <textarea id="sHubContent" style="display: none;">-- =============================================================================
 --                                  S HUB
 -- =============================================================================
 
--- Services
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 local TeleportService = game:GetService("TeleportService")
@@ -236,7 +230,6 @@ local HttpService = game:GetService("HttpService")
 
 local LocalPlayer = Players.LocalPlayer
 
--- UI Protection
 local ParentUI = LocalPlayer:WaitForChild("PlayerGui")
 if gethui then
     ParentUI = gethui()
@@ -248,27 +241,20 @@ if ParentUI:FindFirstChild("SHub_Main") then
     ParentUI.SHub_Main:Destroy()
 end
 
---------------------------------------------------------------------------------
--- HÀM SERVER HOP CHUYÊN SÂU
---------------------------------------------------------------------------------
-
--- 1. Server Hop thường
 local function ServerHopNormal()
     pcall(function()
         local servers = {}
         local success, response = pcall(function()
             return game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")
         end)
-        
         if success then
             local decoded = HttpService:JSONDecode(response)
             if decoded and decoded.data then
                 servers = decoded.data
             end
         end
-        
         for _, s in ipairs(servers) do
-            if s.playing < (s.maxPlayers - 1) and s.id ~= game.JobId then
+            if s.playing &lt; (s.maxPlayers - 1) and s.id ~= game.JobId then
                 TeleportService:TeleportToPlaceInstance(game.PlaceId, s.id, LocalPlayer)
                 break
             end
@@ -276,45 +262,31 @@ local function ServerHopNormal()
     end)
 end
 
--- 2. Server Hop Siêu Vắng (An toàn, tránh 771 & 772)
 local function ServerHopSuperEmpty(btnRef)
     task.spawn(function()
         local validServers = {}
         local cursor = ""
         local attempts = 0
-
         if btnRef then btnRef.Text = "⏳ Đang quét server vắng..." end
-
-        while attempts < 5 and #validServers == 0 do
+        while attempts &lt; 5 and #validServers == 0 do
             attempts = attempts + 1
-            local url = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
-            if cursor ~= "" then
-                url = url .. "&cursor=" .. cursor
-            end
-
-            local success, response = pcall(function()
-                return game:HttpGet(url)
-            end)
-
+            local url = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&amp;limit=100"
+            if cursor ~= "" then url = url .. "&amp;cursor=" .. cursor end
+            local success, response = pcall(function() return game:HttpGet(url) end)
             if success then
                 local decoded = HttpService:JSONDecode(response)
                 if decoded and decoded.data then
                     for _, s in ipairs(decoded.data) do
-                        if s.playing >= 1 and s.playing <= 3 and s.playing < s.maxPlayers and s.id ~= game.JobId then
+                        if s.playing &gt;= 1 and s.playing &lt;= 3 and s.playing &lt; s.maxPlayers and s.id ~= game.JobId then
                             table.insert(validServers, s)
                         end
                     end
                     cursor = decoded.nextPageCursor
-                else
-                    break
-                end
-            else
-                break
-            end
+                else break end
+            else break end
             task.wait(0.2)
         end
-
-        if #validServers > 0 then
+        if #validServers &gt; 0 then
             local targetServer = validServers[math.random(1, #validServers)]
             if btnRef then btnRef.Text = "🚀 Bay tới phòng (" .. targetServer.playing .. " người)..." end
             TeleportService:TeleportToPlaceInstance(game.PlaceId, targetServer.id, LocalPlayer)
@@ -326,47 +298,38 @@ local function ServerHopSuperEmpty(btnRef)
     end)
 end
 
--- 3. Server Hop theo tên người chơi
 local function ServerHopByPlayerName(targetName, btnRef)
     targetName = string.lower(targetName)
-    if targetName == "" then 
+    if targetName == "" then
         if btnRef then btnRef.Text = "⚠️ Hãy nhập tên trước!" end
         task.wait(1.5)
         if btnRef then btnRef.Text = "🔍 Server Hop Theo Tên" end
-        return 
+        return
     end
-    
     task.spawn(function()
         if btnRef then btnRef.Text = "⏳ Đang quét tìm " .. targetName .. "..." end
         local cursor = ""
         local foundServer = nil
         local attempts = 0
-
         repeat
             attempts = attempts + 1
-            local url = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
-            if cursor ~= "" then url = url .. "&cursor=" .. cursor end
-
+            local url = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&amp;limit=100"
+            if cursor ~= "" then url = url .. "&amp;cursor=" .. cursor end
             local success, response = pcall(function() return game:HttpGet(url) end)
             if success then
                 local decoded = HttpService:JSONDecode(response)
                 if decoded and decoded.data then
                     for _, s in ipairs(decoded.data) do
-                        if s.playing < s.maxPlayers and s.id ~= game.JobId then
+                        if s.playing &lt; s.maxPlayers and s.id ~= game.JobId then
                             foundServer = s.id
                             break
                         end
                     end
                     cursor = decoded.nextPageCursor
-                else
-                    break
-                end
-            else
-                break
-            end
+                else break end
+            else break end
             task.wait(0.1)
-        until foundServer or not cursor or attempts >= 5
-
+        until foundServer or not cursor or attempts &gt;= 5
         if foundServer then
             if btnRef then btnRef.Text = "🚀 Tìm thấy! Đang chuyển..." end
             TeleportService:TeleportToPlaceInstance(game.PlaceId, foundServer, LocalPlayer)
@@ -378,15 +341,11 @@ local function ServerHopByPlayerName(targetName, btnRef)
     end)
 end
 
---------------------------------------------------------------------------------
--- MAIN SCREEN GUI (S HUB)
---------------------------------------------------------------------------------
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "SHub_Main"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = ParentUI
 
--- NÚT TRÒN MỞ MENU NGOÀI MÀN HÌNH
 local MenuButton = Instance.new("TextButton")
 MenuButton.Size = UDim2.new(0, 40, 0, 40)
 MenuButton.Position = UDim2.new(0.02, 0, 0.25, 0)
@@ -399,14 +358,8 @@ MenuButton.BorderSizePixel = 0
 MenuButton.Active = true
 MenuButton.Draggable = true
 MenuButton.Parent = ScreenGui
+Instance.new("UICorner", MenuButton).CornerRadius = UDim.new(1, 0)
 
-local MenuBtnCorner = Instance.new("UICorner")
-MenuBtnCorner.CornerRadius = UDim.new(1, 0)
-MenuBtnCorner.Parent = MenuButton
-
---------------------------------------------------------------------------------
--- MENU CHÍNH S HUB
---------------------------------------------------------------------------------
 local MainFrame = Instance.new("Frame")
 MainFrame.Size = UDim2.new(0, 260, 0, 310)
 MainFrame.Position = UDim2.new(0.3, 0, 0.2, 0)
@@ -419,7 +372,6 @@ MainFrame.ClipsDescendants = true
 MainFrame.Visible = false
 MainFrame.Parent = ScreenGui
 
--- HEADER MENU
 local Header = Instance.new("Frame")
 Header.Size = UDim2.new(1, 0, 0, 30)
 Header.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
@@ -436,7 +388,6 @@ Title.TextSize = 13
 Title.BackgroundTransparency = 1
 Title.Parent = Header
 
--- NÚT - THU NHỎ THÀNH BONG BÓNG
 local MinBtn = Instance.new("TextButton")
 MinBtn.Size = UDim2.new(0, 25, 0, 25)
 MinBtn.Position = UDim2.new(1, -55, 0, 2)
@@ -447,7 +398,6 @@ MinBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 MinBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
 MinBtn.Parent = Header
 
--- NÚT X THOÁT MENU
 local CloseBtn = Instance.new("TextButton")
 CloseBtn.Size = UDim2.new(0, 25, 0, 25)
 CloseBtn.Position = UDim2.new(1, -27, 0, 2)
@@ -469,11 +419,6 @@ Layout.Parent = Content
 Layout.Padding = UDim.new(0, 8)
 Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
---------------------------------------------------------------------------------
--- CÁC CHỨC NĂNG TRONG MENU S HUB
---------------------------------------------------------------------------------
-
--- 1. Nút Server Hop thường
 local HopNormalBtn = Instance.new("TextButton")
 HopNormalBtn.Size = UDim2.new(1, 0, 0, 35)
 HopNormalBtn.Text = "🌐 Server Hop Thường"
@@ -482,13 +427,11 @@ HopNormalBtn.TextSize = 13
 HopNormalBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 200)
 HopNormalBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 HopNormalBtn.Parent = Content
-
 HopNormalBtn.MouseButton1Click:Connect(function()
     HopNormalBtn.Text = "⏳ Đang kết nối..."
     ServerHopNormal()
 end)
 
--- 2. Nút Server Hop Vắng Nhất
 local HopEmptyBtn = Instance.new("TextButton")
 HopEmptyBtn.Size = UDim2.new(1, 0, 0, 35)
 HopEmptyBtn.Text = "🛡️ Server Hop Vắng Nhất"
@@ -497,12 +440,10 @@ HopEmptyBtn.TextSize = 13
 HopEmptyBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 136)
 HopEmptyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 HopEmptyBtn.Parent = Content
-
 HopEmptyBtn.MouseButton1Click:Connect(function()
     ServerHopSuperEmpty(HopEmptyBtn)
 end)
 
--- 3. Ô nhập tên & Nút Server Hop theo tên
 local LabelName = Instance.new("TextLabel")
 LabelName.Size = UDim2.new(1, 0, 0, 16)
 LabelName.Text = "Nhập tên người chơi để tìm server:"
@@ -532,7 +473,6 @@ HopByNameBtn.TextSize = 13
 HopByNameBtn.BackgroundColor3 = Color3.fromRGB(120, 60, 180)
 HopByNameBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 HopByNameBtn.Parent = Content
-
 HopByNameBtn.MouseButton1Click:Connect(function()
     ServerHopByPlayerName(NameBox.Text, HopByNameBtn)
 end)
@@ -540,10 +480,6 @@ end)
 MenuButton.MouseButton1Click:Connect(function()
     MainFrame.Visible = not MainFrame.Visible
 end)
-
---------------------------------------------------------------------------------
--- BONG BÓNG THU NHỎ & KHUNG XÁC NHẬN KHI TẮT
---------------------------------------------------------------------------------
 
 local Bubble = Instance.new("TextButton")
 Bubble.Size = UDim2.new(0, 42, 0, 42)
@@ -559,10 +495,7 @@ Bubble.Visible = false
 Bubble.Active = true
 Bubble.Draggable = true
 Bubble.Parent = ScreenGui
-
-local BubbleCorner = Instance.new("UICorner")
-BubbleCorner.CornerRadius = UDim.new(1, 0)
-BubbleCorner.Parent = Bubble
+Instance.new("UICorner", Bubble).CornerRadius = UDim.new(1, 0)
 
 MinBtn.MouseButton1Click:Connect(function()
     MainFrame.Visible = false
@@ -576,7 +509,6 @@ Bubble.MouseButton1Click:Connect(function()
     MainFrame.Visible = true
 end)
 
--- Khung xác nhận "Bạn chắc chứ?" khi ấn nút X
 local ConfirmFrame = Instance.new("Frame")
 ConfirmFrame.Size = UDim2.new(1, 0, 1, 0)
 ConfirmFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
@@ -616,665 +548,11 @@ NoBtn.Parent = ConfirmFrame
 
 CloseBtn.MouseButton1Click:Connect(function() ConfirmFrame.Visible = true end)
 NoBtn.MouseButton1Click:Connect(function() ConfirmFrame.Visible = false end)
-YesBtn.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
-end)</textarea>
-
-    <!-- 2. M HUB (FULL CODE) -->
-    <textarea id="mHubContent" style="display: none;">-- =============================================================================
---                        MUSIC HUB (FIX LỖI XỊN 100%)
--- =============================================================================
-
--- Services
-local Players = game:GetService("Players")
-local CoreGui = game:GetService("CoreGui")
-local SoundService = game:GetService("SoundService")
-
-local LocalPlayer = Players.LocalPlayer
-
--- UI Protection
-local ParentUI = LocalPlayer:WaitForChild("PlayerGui")
-if gethui then
-    ParentUI = gethui()
-elseif syn and syn.protect_gui then
-    ParentUI = CoreGui
-end
-
-if ParentUI:FindFirstChild("MusicHubMain") then
-    ParentUI.MusicHubMain:Destroy()
-end
-
--- Danh sách ID ngẫu nhiên (Bop Bop Naoya Edit & Grow a Garden Chill)
-local RandomMusicList = {
-    "107094208500223", -- Bop Bop Bop (Naoya Edit)
-    "1837879082",      -- Grow a Garden Funk Chill
-    "9043887038",      -- Garden Lofi Chill
-    "14145620056",     -- The Final Phonk
-    "96688874266744"   -- Brazilian Funk/Phonk
-}
-
--- Global Sound Instance
-local CurrentSound = nil
-
-local function PlayMusicByID(soundId)
-    if CurrentSound then
-        CurrentSound:Stop()
-        CurrentSound:Destroy()
-        CurrentSound = nil
-    end
-
-    if soundId and soundId ~= "" then
-        local cleanID = tostring(soundId):match("%d+")
-        if cleanID then
-            CurrentSound = Instance.new("Sound")
-            CurrentSound.Name = "CustomRobloxMusic"
-            CurrentSound.SoundId = "rbxassetid://" .. cleanID
-            CurrentSound.Volume = 2
-            CurrentSound.Looped = true
-            CurrentSound.Parent = SoundService
-            
-            CurrentSound:Play()
-            return true
-        end
-    end
-    return false
-end
-
-local function StopMusic()
-    if CurrentSound then
-        CurrentSound:Stop()
-        CurrentSound:Destroy()
-        CurrentSound = nil
-    end
-end
-
---------------------------------------------------------------------------------
--- MAIN SCREEN GUI
---------------------------------------------------------------------------------
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "MusicHubMain"
-ScreenGui.ResetOnSpawn = false
-ScreenGui.Parent = ParentUI
-
--- NÚT DUY NHẤT VỪA LÀ NÚT MỞ VỪA LÀ BONG BÓNG THU NHỎ (DRAGGABLE)
-local ToggleButton = Instance.new("TextButton")
-ToggleButton.Size = UDim2.new(0, 42, 0, 42)
-ToggleButton.Position = UDim2.new(0.02, 0, 0.25, 0)
-ToggleButton.BackgroundColor3 = Color3.fromRGB(120, 60, 180)
-ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-ToggleButton.Text = "🎵"
-ToggleButton.Font = Enum.Font.SourceSansBold
-ToggleButton.TextSize = 20
-ToggleButton.BorderSizePixel = 0
-ToggleButton.Active = true
-ToggleButton.Draggable = true
-ToggleButton.Parent = ScreenGui
-
-local ToggleCorner = Instance.new("UICorner")
-ToggleCorner.CornerRadius = UDim.new(1, 0)
-ToggleCorner.Parent = ToggleButton
-
---------------------------------------------------------------------------------
--- MENU CHÍNH
---------------------------------------------------------------------------------
-local MainFrame = Instance.new("Frame")
-MainFrame.Size = UDim2.new(0, 260, 0, 275)
-MainFrame.Position = UDim2.new(0.3, 0, 0.2, 0)
-MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-MainFrame.BorderSizePixel = 1
-MainFrame.BorderColor3 = Color3.fromRGB(150, 80, 220)
-MainFrame.Active = true
-MainFrame.Draggable = true
-MainFrame.ClipsDescendants = true
-MainFrame.Visible = false
-MainFrame.Parent = ScreenGui
-
--- HEADER MENU
-local Header = Instance.new("Frame")
-Header.Size = UDim2.new(1, 0, 0, 30)
-Header.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-Header.Parent = MainFrame
-
-local Title = Instance.new("TextLabel")
-Title.Size = UDim2.new(1, -60, 1, 0)
-Title.Position = UDim2.new(0, 8, 0, 0)
-Title.Text = "🎵 Music Hub"
-Title.TextColor3 = Color3.fromRGB(255, 255, 255)
-Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.Font = Enum.Font.SourceSansBold
-Title.TextSize = 13
-Title.BackgroundTransparency = 1
-Title.Parent = Header
-
--- NÚT - THU NHỎ MENU
-local MinBtn = Instance.new("TextButton")
-MinBtn.Size = UDim2.new(0, 25, 0, 25)
-MinBtn.Position = UDim2.new(1, -55, 0, 2)
-MinBtn.Text = "-"
-MinBtn.Font = Enum.Font.SourceSansBold
-MinBtn.TextSize = 18
-MinBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-MinBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
-MinBtn.Parent = Header
-
--- NÚT X THOÁT MENU
-local CloseBtn = Instance.new("TextButton")
-CloseBtn.Size = UDim2.new(0, 25, 0, 25)
-CloseBtn.Position = UDim2.new(1, -27, 0, 2)
-CloseBtn.Text = "X"
-CloseBtn.Font = Enum.Font.SourceSansBold
-CloseBtn.TextSize = 14
-CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
-CloseBtn.Parent = Header
-
-local Content = Instance.new("Frame")
-Content.Size = UDim2.new(1, -12, 1, -40)
-Content.Position = UDim2.new(0, 6, 0, 35)
-Content.BackgroundTransparency = 1
-Content.Parent = MainFrame
-
-local Layout = Instance.new("UIListLayout")
-Layout.Parent = Content
-Layout.Padding = UDim.new(0, 8)
-Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-
---------------------------------------------------------------------------------
--- CHỨC NĂNG PHÁT NHẠC & RANDOM
---------------------------------------------------------------------------------
-
-local LabelID = Instance.new("TextLabel")
-LabelID.Size = UDim2.new(1, 0, 0, 16)
-LabelID.Text = "Nhập ID Nhạc Roblox:"
-LabelID.TextColor3 = Color3.fromRGB(200, 200, 200)
-LabelID.Font = Enum.Font.SourceSans
-LabelID.TextSize = 12
-LabelID.BackgroundTransparency = 1
-LabelID.Parent = Content
-
-local IDBox = Instance.new("TextBox")
-IDBox.Size = UDim2.new(1, 0, 0, 30)
-IDBox.PlaceholderText = "Ví dụ: 107094208500223..."
-IDBox.Text = ""
-IDBox.Font = Enum.Font.SourceSans
-IDBox.TextSize = 13
-IDBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-IDBox.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-IDBox.BorderSizePixel = 1
-IDBox.BorderColor3 = Color3.fromRGB(70, 70, 70)
-IDBox.Parent = Content
-
-local PlayBtn = Instance.new("TextButton")
-PlayBtn.Size = UDim2.new(1, 0, 0, 32)
-PlayBtn.Text = "▶️ Phát Nhạc"
-PlayBtn.Font = Enum.Font.SourceSansBold
-PlayBtn.TextSize = 13
-PlayBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 100)
-PlayBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-PlayBtn.Parent = Content
-
-local RandomBtn = Instance.new("TextButton")
-RandomBtn.Size = UDim2.new(1, 0, 0, 32)
-RandomBtn.Text = "🎲 Random ID Nhạc Hot"
-RandomBtn.Font = Enum.Font.SourceSansBold
-RandomBtn.TextSize = 13
-RandomBtn.BackgroundColor3 = Color3.fromRGB(150, 100, 0)
-RandomBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-RandomBtn.Parent = Content
-
-local StopBtn = Instance.new("TextButton")
-StopBtn.Size = UDim2.new(1, 0, 0, 30)
-StopBtn.Text = "⏹️ Dừng Nhạc"
-StopBtn.Font = Enum.Font.SourceSansBold
-StopBtn.TextSize = 13
-StopBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
-StopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-StopBtn.Parent = Content
-
-PlayBtn.MouseButton1Click:Connect(function()
-    local success = PlayMusicByID(IDBox.Text)
-    if success then
-        PlayBtn.Text = "🔊 Đang Phát..."
-        task.wait(1.5)
-        PlayBtn.Text = "▶️ Phát Nhạc"
-    else
-        PlayBtn.Text = "❌ ID Không Hợp Lệ!"
-        task.wait(1.5)
-        PlayBtn.Text = "▶️ Phát Nhạc"
-    end
-end)
-
-RandomBtn.MouseButton1Click:Connect(function()
-    local randomId = RandomMusicList[math.random(1, #RandomMusicList)]
-    IDBox.Text = randomId
-    local success = PlayMusicByID(randomId)
-    if success then
-        RandomBtn.Text = "🎲 Đã Random & Phát!"
-        task.wait(1.5)
-        RandomBtn.Text = "🎲 Random ID Nhạc Hot"
-    end
-end)
-
-StopBtn.MouseButton1Click:Connect(function()
-    StopMusic()
-    PlayBtn.Text = "▶️ Phát Nhạc"
-end)
-
---------------------------------------------------------------------------------
--- LOGIC ĐÓNG / MỞ / THU NHỎ MENU
---------------------------------------------------------------------------------
-
--- Bấm nút nốt nhạc 🎵 ngoài màn hình để Bật / Tắt Menu
-ToggleButton.MouseButton1Click:Connect(function()
-    MainFrame.Visible = not MainFrame.Visible
-end)
-
--- Bấm nút (-) để ẩn Menu
-MinBtn.MouseButton1Click:Connect(function()
-    MainFrame.Visible = false
-end)
-
--- Bảng xác nhận "Bạn chắc chứ?" khi bấm X
-local ConfirmFrame = Instance.new("Frame")
-ConfirmFrame.Size = UDim2.new(1, 0, 1, 0)
-ConfirmFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-ConfirmFrame.BorderSizePixel = 0
-ConfirmFrame.Visible = false
-ConfirmFrame.Parent = MainFrame
-
-local ConfirmText = Instance.new("TextLabel")
-ConfirmText.Size = UDim2.new(1, 0, 0.45, 0)
-ConfirmText.Position = UDim2.new(0, 0, 0.05, 0)
-ConfirmText.Text = "Bạn chắc chứ?"
-ConfirmText.Font = Enum.Font.SourceSansBold
-ConfirmText.TextSize = 16
-ConfirmText.TextColor3 = Color3.fromRGB(255, 255, 255)
-ConfirmText.BackgroundTransparency = 1
-ConfirmText.Parent = ConfirmFrame
-
-local YesBtn = Instance.new("TextButton")
-YesBtn.Size = UDim2.new(0.4, 0, 0, 32)
-YesBtn.Position = UDim2.new(0.08, 0, 0.55, 0)
-YesBtn.Text = "Có"
-YesBtn.Font = Enum.Font.SourceSansBold
-YesBtn.TextSize = 14
-YesBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
-YesBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-YesBtn.Parent = ConfirmFrame
-
-local NoBtn = Instance.new("TextButton")
-NoBtn.Size = UDim2.new(0.4, 0, 0, 32)
-NoBtn.Position = UDim2.new(0.52, 0, 0.55, 0)
-NoBtn.Text = "Không"
-NoBtn.Font = Enum.Font.SourceSansBold
-NoBtn.TextSize = 14
-NoBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
-NoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-NoBtn.Parent = ConfirmFrame
-
-CloseBtn.MouseButton1Click:Connect(function() ConfirmFrame.Visible = true end)
-NoBtn.MouseButton1Click:Connect(function() ConfirmFrame.Visible = false end)
-YesBtn.MouseButton1Click:Connect(function()
-    StopMusic()
-    ScreenGui:Destroy()
-end)</textarea>
-
-    <!-- 3. LOW ENERGY HUB (FULL CODE) -->
-    <textarea id="lowEnergyContent" style="display: none;">-- Low Energy Hub - Script Tiết Kiệm Pin Cho Roblox Mobile (EXCT)
-local CoreGui = game:GetService("CoreGui")
-local UserInputService = game:GetService("UserInputService")
-local Players = game:GetService("Players")
-
--- Xóa UI cũ nếu đã từng chạy
-if CoreGui:FindFirstChild("LowEnergyHubUI") then
-    CoreGui.LowEnergyHubUI:Destroy()
-end
-
--- ScreenGui Chính (IgnoreGuiInset giúp phủ kín toàn bộ màn hình kể cả thanh hệ thống)
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "LowEnergyHubUI"
-ScreenGui.Parent = CoreGui
-ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-ScreenGui.IgnoreGuiInset = true 
-
--- ==================== 1. BLACK SCREEN (FULL MÀN HÌNH TUYỆT ĐỐI) ====================
-local BlackScreen = Instance.new("Frame")
-BlackScreen.Name = "BlackScreen"
-BlackScreen.Parent = ScreenGui
-BlackScreen.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-BlackScreen.BackgroundTransparency = 0 -- Mặc định đen hoàn toàn (100%)
-BlackScreen.Size = UDim2.new(1, 0, 1, 0)
-BlackScreen.Position = UDim2.new(0, 0, 0, 0)
-BlackScreen.Visible = false
-BlackScreen.ZIndex = 9999
-
--- Nút X Đỏ tắt màn hình đen (SIÊU NHỎ ở chính giữa màn hình)
-local CloseBlackXBtn = Instance.new("TextButton")
-CloseBlackXBtn.Name = "CloseBlackXBtn"
-CloseBlackXBtn.Parent = BlackScreen
-CloseBlackXBtn.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
-CloseBlackXBtn.Position = UDim2.new(0.5, -10, 0.5, -10)
-CloseBlackXBtn.Size = UDim2.new(0, 20, 0, 20)
-CloseBlackXBtn.Font = Enum.Font.SourceSansBold
-CloseBlackXBtn.Text = "x"
-CloseBlackXBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseBlackXBtn.TextSize = 12
-CloseBlackXBtn.ZIndex = 10000
-
-local XBtnCorner = Instance.new("UICorner")
-XBtnCorner.CornerRadius = UDim.new(1, 0) -- Hình tròn
-XBtnCorner.Parent = CloseBlackXBtn
-
--- ==================== 2. MAIN MENU ====================
-local MainMenu = Instance.new("Frame")
-MainMenu.Name = "MainMenu"
-MainMenu.Parent = ScreenGui
-MainMenu.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
-MainMenu.BorderSizePixel = 0
-MainMenu.Position = UDim2.new(0.5, -160, 0.5, -110)
-MainMenu.Size = UDim2.new(0, 320, 0, 220)
-MainMenu.ZIndex = 10
-MainMenu.Active = true
-
-local MainCorner = Instance.new("UICorner")
-MainCorner.CornerRadius = UDim.new(0, 12)
-MainCorner.Parent = MainMenu
-
--- Header / Tiêu đề
-local Title = Instance.new("TextLabel")
-Title.Parent = MainMenu
-Title.BackgroundTransparency = 1
-Title.Position = UDim2.new(0, 15, 0, 10)
-Title.Size = UDim2.new(0, 180, 0, 25)
-Title.Font = Enum.Font.SourceSansBold
-Title.Text = "Low Energy Hub"
-Title.TextColor3 = Color3.fromRGB(255, 255, 255)
-Title.TextSize = 17
-Title.TextXAlignment = Enum.TextXAlignment.Left
-
--- Nút Thu Nhỏ (-)
-local MinimizeBtn = Instance.new("TextButton")
-MinimizeBtn.Parent = MainMenu
-MinimizeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
-MinimizeBtn.Position = UDim2.new(1, -65, 0, 10)
-MinimizeBtn.Size = UDim2.new(0, 25, 0, 25)
-MinimizeBtn.Font = Enum.Font.SourceSansBold
-MinimizeBtn.Text = "-"
-MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-MinimizeBtn.TextSize = 18
-MinimizeBtn.ZIndex = 11
-
-local MinCorner = Instance.new("UICorner")
-MinCorner.CornerRadius = UDim.new(0, 6)
-MinCorner.Parent = MinimizeBtn
-
--- Nút Tắt Hoàn Toàn (X) của Menu
-local CloseBtn = Instance.new("TextButton")
-CloseBtn.Parent = MainMenu
-CloseBtn.BackgroundColor3 = Color3.fromRGB(220, 60, 60)
-CloseBtn.Position = UDim2.new(1, -35, 0, 10)
-CloseBtn.Size = UDim2.new(0, 25, 0, 25)
-CloseBtn.Font = Enum.Font.SourceSansBold
-CloseBtn.Text = "X"
-CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseBtn.TextSize = 14
-CloseBtn.ZIndex = 11
-
-local CloseCorner = Instance.new("UICorner")
-CloseCorner.CornerRadius = UDim.new(0, 6)
-CloseCorner.Parent = CloseBtn
-
--- ==================== 3. NỘI DUNG MENU ====================
--- Nút Bật / Tắt Màn Hình Đen
-local ToggleBtn = Instance.new("TextButton")
-ToggleBtn.Parent = MainMenu
-ToggleBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
-ToggleBtn.Position = UDim2.new(0, 15, 0, 50)
-ToggleBtn.Size = UDim2.new(0, 290, 0, 42)
-ToggleBtn.Font = Enum.Font.SourceSansBold
-ToggleBtn.Text = "Màn Hình Đen: TẮT"
-ToggleBtn.TextColor3 = Color3.fromRGB(255, 80, 80)
-ToggleBtn.TextSize = 15
-
-local ToggleCorner = Instance.new("UICorner")
-ToggleCorner.CornerRadius = UDim.new(0, 8)
-ToggleCorner.Parent = ToggleBtn
-
--- Nhãn Độ Mờ
-local SliderLabel = Instance.new("TextLabel")
-SliderLabel.Parent = MainMenu
-SliderLabel.BackgroundTransparency = 1
-SliderLabel.Position = UDim2.new(0, 15, 0, 105)
-SliderLabel.Size = UDim2.new(0, 290, 0, 20)
-SliderLabel.Font = Enum.Font.SourceSans
-SliderLabel.Text = "Độ mờ màn hình: 100%"
-SliderLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-SliderLabel.TextSize = 14
-SliderLabel.TextXAlignment = Enum.TextXAlignment.Left
-
--- Thanh Slider Độ Mờ (1% -> 100%)
-local SliderBg = Instance.new("Frame")
-SliderBg.Parent = MainMenu
-SliderBg.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
-SliderBg.Position = UDim2.new(0, 15, 0, 135)
-SliderBg.Size = UDim2.new(0, 290, 0, 10)
-
-local SliderBgCorner = Instance.new("UICorner")
-SliderBgCorner.CornerRadius = UDim.new(1, 0)
-SliderBgCorner.Parent = SliderBg
-
-local SliderFill = Instance.new("Frame")
-SliderFill.Parent = SliderBg
-SliderFill.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
-SliderFill.Size = UDim2.new(1, 0, 1, 0)
-
-local SliderFillCorner = Instance.new("UICorner")
-SliderFillCorner.CornerRadius = UDim.new(1, 0)
-SliderFillCorner.Parent = SliderFill
-
-local SliderBtn = Instance.new("TextButton")
-SliderBtn.Parent = SliderBg
-SliderBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-SliderBtn.Position = UDim2.new(1, -10, 0.5, -10)
-SliderBtn.Size = UDim2.new(0, 20, 0, 20)
-SliderBtn.Text = ""
-
-local BtnCorner = Instance.new("UICorner")
-BtnCorner.CornerRadius = UDim.new(1, 0)
-BtnCorner.Parent = SliderBtn
-
--- Logic Bật / Tắt
-local function SetBlackScreenState(enabled)
-    BlackScreen.Visible = enabled
-    if enabled then
-        ToggleBtn.Text = "Màn Hình Đen: BẬT"
-        ToggleBtn.TextColor3 = Color3.fromRGB(80, 255, 120)
-    else
-        ToggleBtn.Text = "Màn Hình Đen: TẮT"
-        ToggleBtn.TextColor3 = Color3.fromRGB(255, 80, 80)
-    end
-end
-
-ToggleBtn.MouseButton1Click:Connect(function()
-    SetBlackScreenState(not BlackScreen.Visible)
-end)
-
-CloseBlackXBtn.MouseButton1Click:Connect(function()
-    SetBlackScreenState(false)
-end)
-
--- Logic Slider Kéo Độ Mờ
-local isDraggingSlider = false
-
-local function UpdateSlider(input)
-    local relX = math.clamp(input.Position.X - SliderBg.AbsolutePosition.X, 0, SliderBg.AbsoluteSize.X)
-    local percentage = relX / SliderBg.AbsoluteSize.X
-    percentage = math.clamp(percentage, 0.01, 1)
-    
-    SliderBtn.Position = UDim2.new(percentage, -10, 0.5, -10)
-    SliderFill.Size = UDim2.new(percentage, 0, 1, 0)
-    
-    BlackScreen.BackgroundTransparency = 1 - percentage
-    SliderLabel.Text = "Độ mờ màn hình: " .. math.floor(percentage * 100) .. "%"
-end
-
-SliderBtn.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        isDraggingSlider = true
-    end
-end)
-
-UserInputService.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        isDraggingSlider = false
-    end
-end)
-
-UserInputService.InputChanged:Connect(function(input)
-    if isDraggingSlider and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-        UpdateSlider(input)
-    end
-end)
-
--- ==================== 4. BONG BÓNG KÉO THẢ (MINIMIZE) ====================
-local FloatingBubble = Instance.new("TextButton")
-FloatingBubble.Name = "FloatingBubble"
-FloatingBubble.Parent = ScreenGui
-FloatingBubble.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
-FloatingBubble.Position = UDim2.new(0, 20, 0, 200)
-FloatingBubble.Size = UDim2.new(0, 45, 0, 45)
-FloatingBubble.Font = Enum.Font.SourceSansBold
-FloatingBubble.Text = "KAI"
-FloatingBubble.TextColor3 = Color3.fromRGB(255, 255, 255)
-FloatingBubble.TextSize = 13
-FloatingBubble.Visible = false
-FloatingBubble.ZIndex = 50
-
-local BubbleCorner = Instance.new("UICorner")
-BubbleCorner.CornerRadius = UDim.new(1, 0)
-BubbleCorner.Parent = FloatingBubble
-
-MinimizeBtn.MouseButton1Click:Connect(function()
-    MainMenu.Visible = false
-    FloatingBubble.Visible = true
-end)
-
-FloatingBubble.MouseButton1Click:Connect(function()
-    MainMenu.Visible = true
-    FloatingBubble.Visible = false
-end)
-
--- Kéo thả Bong Bóng
-local isDraggingBubble, bubbleDragStart, bubbleStartPos
-FloatingBubble.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        isDraggingBubble = true
-        bubbleDragStart = input.Position
-        bubbleStartPos = FloatingBubble.Position
-        input.Changed:Connect(function()
-            if input.UserInputState == Enum.UserInputState.End then
-                isDraggingBubble = false
-            end
-        end)
-    end
-end)
-
-UserInputService.InputChanged:Connect(function(input)
-    if isDraggingBubble and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-        local delta = input.Position - bubbleDragStart
-        FloatingBubble.Position = UDim2.new(bubbleStartPos.X.Scale, bubbleStartPos.X.Offset + delta.X, bubbleStartPos.Y.Scale, bubbleStartPos.Y.Offset + delta.Y)
-    end
-end)
-
--- Kéo thả Main Menu
-local isDraggingMenu, menuDragStart, menuStartPos
-MainMenu.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        isDraggingMenu = true
-        menuDragStart = input.Position
-        menuStartPos = MainMenu.Position
-        input.Changed:Connect(function()
-            if input.UserInputState == Enum.UserInputState.End then
-                isDraggingMenu = false
-            end
-        end)
-    end
-end)
-
-UserInputService.InputChanged:Connect(function(input)
-    if isDraggingMenu and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-        local delta = input.Position - menuDragStart
-        MainMenu.Position = UDim2.new(menuStartPos.X.Scale, menuStartPos.X.Offset + delta.X, menuStartPos.Y.Scale, menuStartPos.Y.Offset + delta.Y)
-    end
-end)
-
--- ==================== 5. BẢNG XÁC NHẬN TẮT (X) ====================
-local ConfirmFrame = Instance.new("Frame")
-ConfirmFrame.Parent = ScreenGui
-ConfirmFrame.BackgroundColor3 = Color3.fromRGB(28, 28, 35)
-ConfirmFrame.Position = UDim2.new(0.5, -110, 0.5, -55)
-ConfirmFrame.Size = UDim2.new(0, 220, 0, 110)
-ConfirmFrame.Visible = false
-ConfirmFrame.ZIndex = 200
-
-local ConfirmCorner = Instance.new("UICorner")
-ConfirmCorner.CornerRadius = UDim.new(0, 10)
-ConfirmCorner.Parent = ConfirmFrame
-
-local ConfirmLabel = Instance.new("TextLabel")
-ConfirmLabel.Parent = ConfirmFrame
-ConfirmLabel.BackgroundTransparency = 1
-ConfirmLabel.Position = UDim2.new(0, 0, 0, 15)
-ConfirmLabel.Size = UDim2.new(1, 0, 0, 25)
-ConfirmLabel.Font = Enum.Font.SourceSansBold
-ConfirmLabel.Text = "Bạn chắc chứ?"
-ConfirmLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-ConfirmLabel.TextSize = 16
-
--- Nút CÓ
-local YesBtn = Instance.new("TextButton")
-YesBtn.Parent = ConfirmFrame
-YesBtn.BackgroundColor3 = Color3.fromRGB(220, 60, 60)
-YesBtn.Position = UDim2.new(0, 15, 0, 55)
-YesBtn.Size = UDim2.new(0, 85, 0, 35)
-YesBtn.Font = Enum.Font.SourceSansBold
-YesBtn.Text = "Có"
-YesBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-YesBtn.TextSize = 14
-YesBtn.ZIndex = 201
-
-local YesCorner = Instance.new("UICorner")
-YesCorner.CornerRadius = UDim.new(0, 6)
-YesCorner.Parent = YesBtn
-
--- Nút KHÔNG
-local NoBtn = Instance.new("TextButton")
-NoBtn.Parent = ConfirmFrame
-NoBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
-NoBtn.Position = UDim2.new(1, -100, 0, 55)
-NoBtn.Size = UDim2.new(0, 85, 0, 35)
-NoBtn.Font = Enum.Font.SourceSansBold
-NoBtn.Text = "Không"
-NoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-NoBtn.TextSize = 14
-NoBtn.ZIndex = 201
-
-local NoCorner = Instance.new("UICorner")
-NoCorner.CornerRadius = UDim.new(0, 6)
-NoCorner.Parent = NoBtn
-
--- Logic xác nhận
-CloseBtn.MouseButton1Click:Connect(function()
-    ConfirmFrame.Visible = true
-end)
-
-NoBtn.MouseButton1Click:Connect(function()
-    ConfirmFrame.Visible = false
-end)
-
-YesBtn.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
-end)</textarea>
+YesBtn.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)</textarea>
+
+    <textarea id="lowEnergyContent" style="display: none;">loadstring(game:HttpGet("https://pastefy.app/H06FcKgw/raw"))()</textarea>
+    <textarea id="musicHubContent" style="display: none;">loadstring(game:HttpGet("https://pastefy.app/6YHzk3Qm/raw"))()</textarea>
+    <textarea id="fakeBloxFruitContent" style="display: none;">loadstring(game:HttpGet("https://pastefy.app/5lG8XdH1/raw"))()</textarea>
 
     <script>
         function copyScript(elementId, btn) {
